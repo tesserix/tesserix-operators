@@ -93,7 +93,7 @@ func runOperator(ctx context.Context) error {
 		return err
 	}
 	if err = ctrl.NewControllerManagedBy(manager).For(&identity.ZitadelOrganization{}).Complete(reconcile.Func(func(ctx context.Context, request reconcile.Request) (reconcile.Result, error) {
-		return reconcile.Result{RequeueAfter: 3 * time.Second}, organizations.Reconcile(ctx, request.NamespacedName)
+		return reconcile.Result{RequeueAfter: 5 * time.Minute}, organizations.Reconcile(ctx, request.NamespacedName)
 	})); err != nil {
 		return err
 	}
